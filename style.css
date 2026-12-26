@@ -139,6 +139,11 @@ header button {
 .portrait.in-view {
   filter: grayscale(0) contrast(1.06);
 }
+@media (hover: hover) {
+  .portrait:hover {
+    filter: grayscale(0) contrast(1.06);
+  }
+}
 .photo.in-view img {
   filter: grayscale(0);
 }
