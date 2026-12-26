@@ -29,15 +29,8 @@ try {
   await rm(temp, { recursive: true, force: true });
 }
 
-const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_ENV } = process.env;
-// Vercel selects the project's production alias until the custom domain is attached.
-const preferred = "https://sandeepkarmata.me/";
-const site = new URL(
-  SITE_URL ||
-    (VERCEL_PROJECT_PRODUCTION_URL
-      ? "https://" + VERCEL_PROJECT_PRODUCTION_URL
-      : preferred),
-);
+const { SITE_URL, VERCEL_ENV } = process.env;
+const site = new URL(SITE_URL || "https://sandeepkarmata.vercel.app/");
 if (
   site.protocol !== "https:" ||
   site.search ||
