@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build",
+  "headers": [
+    {
+      "source": "/gallery/ncc.webp",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
+}

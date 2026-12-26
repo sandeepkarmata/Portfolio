@@ -129,10 +129,18 @@ header button {
 }
 .portrait {
   position: absolute;
+  height: auto;
+  transition: filter 0.45s ease;
   width: 59%;
   left: -1%;
   top: 12%;
   filter: grayscale(1) contrast(1.06);
+}
+.portrait.in-view {
+  filter: grayscale(0) contrast(1.06);
+}
+.photo.in-view img {
+  filter: grayscale(0);
 }
 aside {
   position: absolute;

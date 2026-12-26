@@ -4,22 +4,8 @@ import PhotoSwipe from "photoswipe";
 import "photoswipe/style.css";
 import "./gallery.css";
 
-const photos = {
-  ncc: "Sandeep in NCC uniform",
-  aws: "Group photograph at AWS Community Day Vadodara",
-  mun: "Sandeep receiving an award at DPS Jamnagar Model United Nations",
-  guitar: "Sandeep playing an electric guitar",
-  speaker: "Sandeep speaking into a microphone during a presentation",
-};
-const posters = {
-  art: ["Art", 1080, 1920],
-  "make-it-happen": ["Make It Happen", 1080, 1350],
-  "nothing-is-permanent": ["Nothing Is Permanent", 1080, 1350],
-  "kaleshi-fufa": ["Kaleshi Fufa", 1080, 1350],
-  "stay-sharp": ["Stay Sharp", 1080, 1920],
-};
-const source = (id) => import.meta.env.BASE_URL + "gallery/" + id + ".webp";
-
+import { photos, posters } from "./media.js";
+const source = (id) => "./gallery/" + id + ".webp";
 function openViewer(id) {
   const dataSource = Object.entries(posters).map(
     ([key, [alt, width, height]]) => ({ src: source(key), alt, width, height }),
@@ -134,13 +120,19 @@ export function Picture({ id }) {
       className={"picture photo " + id}
       onContextMenu={(event) => event.preventDefault()}
     >
-      <img loading="lazy" draggable={false} src={source(id)} alt={photos[id]} />
+      <img
+        loading="lazy"
+        draggable={false}
+        src={source(id)}
+        alt={id === "ncc" ? "Sandeep in NCC uniform" : photos[id].alt}
+        title={photos[id]?.title}
+      />
     </div>
   );
 }
 
 function Design({ id }) {
-  const [label] = posters[id];
+  const [label, width, height, description] = posters[id];
   return (
     <button
       type="button"
@@ -149,7 +141,14 @@ function Design({ id }) {
       aria-haspopup="dialog"
       aria-label={"Enlarge " + label}
     >
-      <img loading="lazy" src={source(id)} alt={label} />
+      <img
+        loading="lazy"
+        src={source(id)}
+        width={width}
+        height={height}
+        title={label + " by Sandeep Karmata"}
+        alt={label + " by Sandeep Karmata. " + description}
+      />
       <Maximize2 size={17} aria-hidden="true" />
     </button>
   );
