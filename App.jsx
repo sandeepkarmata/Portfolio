@@ -166,7 +166,6 @@ function Hero() {
         draggable={false}
         onContextMenu={(event) => event.preventDefault()}
         alt={photos.portrait.alt}
-        title={photos.portrait.title}
         width="1500"
         height="1500"
         fetchPriority="high"
@@ -178,7 +177,6 @@ function Hero() {
             <a
               key={n}
               aria-label={n}
-              title={n}
               href={url}
               target="_blank"
               rel="noopener noreferrer"

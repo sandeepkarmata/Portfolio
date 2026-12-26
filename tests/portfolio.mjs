@@ -51,7 +51,7 @@ try {
   await staticPage.goto(server.resolvedUrls.local[0]);
   assert.equal(await staticPage.locator("main h1").count(), 1);
   assert.equal(
-    await staticPage.locator('img[src*="gallery/"][title][alt]').count(),
+    await staticPage.locator('img[src*="gallery/"][alt]:not([alt=""])').count(),
     10,
   );
   assert.equal(
@@ -80,6 +80,7 @@ try {
       if (r.status() >= 400) errors.push(r.url());
     });
     await page.goto(server.resolvedUrls.local[0]);
+    assert.equal(await page.locator("img[title], [title] img").count(), 0);
     if (hasTouch) await page.locator(".guitar").waitFor({ state: "detached" });
     await page.evaluate(async () => {
       await document.fonts.ready;

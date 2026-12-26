@@ -125,7 +125,6 @@ export function Picture({ id }) {
         draggable={false}
         src={source(id)}
         alt={id === "ncc" ? "Sandeep in NCC uniform" : photos[id].alt}
-        title={photos[id]?.title}
       />
     </div>
   );
@@ -146,7 +145,6 @@ function Design({ id }) {
         src={source(id)}
         width={width}
         height={height}
-        title={label + " by Sandeep Karmata"}
         alt={label + " by Sandeep Karmata. " + description}
       />
       <Maximize2 size={17} aria-hidden="true" />
