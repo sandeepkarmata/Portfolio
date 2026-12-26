@@ -34,7 +34,7 @@ const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
 assert.ok(sitemap.includes("<loc>" + canonical + "</loc>"));
 assert.ok(robots.includes("Sitemap: " + canonical + "sitemap.xml"));
 if (!process.env.SITE_URL)
-  assert.equal(canonical, "https://sandeepkarmata.vercel.app/");
+  assert.equal(canonical, "https://www.sandeepkarmata.me/");
 for (const item of media)
   assert.ok(item.contentUrl.startsWith(canonical + "gallery/"));
 const used = new Set();

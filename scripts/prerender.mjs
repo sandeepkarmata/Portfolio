@@ -30,7 +30,7 @@ try {
 }
 
 const { SITE_URL, VERCEL_ENV } = process.env;
-const site = new URL(SITE_URL || "https://sandeepkarmata.vercel.app/");
+const site = new URL(SITE_URL || "https://www.sandeepkarmata.me/");
 if (
   site.protocol !== "https:" ||
   site.search ||

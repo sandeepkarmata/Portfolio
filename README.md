@@ -20,6 +20,6 @@ All published assets can be retrieved from the server. Photo controls are limite
 
 ## Search and sharing
 
-`npm run build` renders the profile as HTML and generates structured data and crawler rules. All builds use https://sandeepkarmata.vercel.app/ by default. After connecting and verifying a custom domain, set the Vercel production environment variable `SITE_URL` to its full HTTPS address and redeploy. This updates the canonical link, social metadata, structured data and image sitemap together.
+`npm run build` renders the profile as HTML and generates structured data and crawler rules. All builds use https://www.sandeepkarmata.me/ by default. To change the domain, set the Vercel production environment variable `SITE_URL` to its full HTTPS address and redeploy. This updates the canonical link, social metadata, structured data and image sitemap together.
 
 Serve `robots.txt` at the domain root. The image sitemap lists five photographs and five designs. The NCC portrait is excluded from the sitemap, prerendered markup and structured data. Vercel also sends an image-specific noindex header. Crawler rules do not make an image private.
