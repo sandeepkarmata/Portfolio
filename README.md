@@ -20,6 +20,6 @@ All published assets can be retrieved from the server. Photo controls are limite
 
 ## Search and sharing
 
-`npm run build` renders the profile as HTML and generates structured data and crawler rules. Vercel provides `VERCEL_PROJECT_PRODUCTION_URL`. Set `SITE_URL` to the preferred public HTTPS address when using a custom domain or a different host. Include the base path for subdirectory deployments. Without a production address the build omits the canonical link and sitemap.
+`npm run build` renders the profile as HTML and generates structured data and crawler rules. Standalone builds use https://sandeepkarmata.me/. On Vercel, the build uses the project production domain. After connecting the custom domain, redeploy to regenerate all absolute URLs. Set SITE_URL to explicitly select an HTTPS canonical address if the project has multiple domains.
 
 Serve `robots.txt` at the domain root. The image sitemap lists five photographs and five designs. The NCC portrait is excluded from the sitemap, prerendered markup and structured data. Vercel also sends an image-specific noindex header. Crawler rules do not make an image private.

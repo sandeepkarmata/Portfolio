@@ -25,12 +25,16 @@ for (const item of media) {
       html.includes('src="./gallery/' + item.contentUrl.split("/").pop() + '"'),
   );
 }
-if (process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-  const sitemap = await readFile("dist/sitemap.xml", "utf8");
-  assert.equal(sitemap.match(/<image:loc>/g).length, 10);
-  assert.ok(!sitemap.includes("ncc.webp"));
-  for (const item of media) assert.ok(sitemap.includes(item.contentUrl));
-}
+
+const sitemap = await readFile("dist/sitemap.xml", "utf8");
+assert.equal(sitemap.match(/<image:loc>/g).length, 10);
+assert.ok(!sitemap.includes("ncc.webp"));
+for (const item of media) assert.ok(sitemap.includes(item.contentUrl));
+const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+assert.ok(sitemap.includes("<loc>" + canonical + "</loc>"));
+assert.ok(robots.includes("Sitemap: " + canonical + "sitemap.xml"));
+if (!process.env.SITE_URL && !process.env.VERCEL_PROJECT_PRODUCTION_URL)
+  assert.equal(canonical, "https://sandeepkarmata.me/");
 const used = new Set();
 const server = await preview({
   base: "/Portfolio/",

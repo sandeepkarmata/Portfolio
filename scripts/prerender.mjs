@@ -30,23 +30,26 @@ try {
 }
 
 const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_ENV } = process.env;
-const configured =
+// Vercel selects the project's production alias until the custom domain is attached.
+const preferred = "https://sandeepkarmata.me/";
+const site = new URL(
   SITE_URL ||
-  (VERCEL_PROJECT_PRODUCTION_URL && "https://" + VERCEL_PROJECT_PRODUCTION_URL);
-const site = configured ? new URL(configured) : null;
+    (VERCEL_PROJECT_PRODUCTION_URL
+      ? "https://" + VERCEL_PROJECT_PRODUCTION_URL
+      : preferred),
+);
 if (
-  site &&
-  (site.protocol !== "https:" ||
-    site.search ||
-    site.hash ||
-    site.username ||
-    site.password)
+  site.protocol !== "https:" ||
+  site.search ||
+  site.hash ||
+  site.username ||
+  site.password
 )
   throw new Error(
     "SITE_URL must be a public HTTPS URL without credentials, query or fragment",
   );
-if (site && !site.pathname.endsWith("/")) site.pathname += "/";
-const url = (path) => (site ? new URL(path, site).href : path || "./");
+if (!site.pathname.endsWith("/")) site.pathname += "/";
+const url = (path) => new URL(path, site).href;
 const name = "Sandeep Karmata";
 const person = { "@id": url("#person") };
 const description =
@@ -140,35 +143,30 @@ const tags = [
     JSON.stringify(graph).replaceAll("<", "\\u003c") +
     "</script>",
 ];
-let robots =
-  "User-agent: *\nDisallow: " + (site?.pathname || "/") + "gallery/ncc.webp\n";
-if (site) {
-  tags.push(
-    '<link rel="canonical" href="' + escape(site.href) + '">',
-    '<meta property="og:url" content="' + escape(site.href) + '">',
-    '<meta property="og:image" content="' + escape(portrait.contentUrl) + '">',
-  );
-  const entries = imageNodes
-    .map(
-      ({ contentUrl }) =>
-        "<image:image><image:loc>" +
-        escape(contentUrl) +
-        "</image:loc></image:image>",
-    )
-    .join("\n");
-  await writeFile(
-    "dist/sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?>
+let robots = "User-agent: *\nDisallow: " + site.pathname + "gallery/ncc.webp\n";
+
+tags.push(
+  '<link rel="canonical" href="' + escape(site.href) + '">',
+  '<meta property="og:url" content="' + escape(site.href) + '">',
+  '<meta property="og:image" content="' + escape(portrait.contentUrl) + '">',
+);
+const entries = imageNodes
+  .map(
+    ({ contentUrl }) =>
+      "<image:image><image:loc>" +
+      escape(contentUrl) +
+      "</image:loc></image:image>",
+  )
+  .join("\n");
+await writeFile(
+  "dist/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>${escape(site.href)}</loc>
 ${entries}
 </url></urlset>`,
-  );
-  robots += "Sitemap: " + url("sitemap.xml") + "\n";
-} else
-  console.warn(
-    "No production domain supplied. Skipping the canonical URL and absolute sitemap.",
-  );
+);
+robots += "Sitemap: " + url("sitemap.xml") + "\n";
 const html = await readFile("dist/index.html", "utf8");
 await writeFile("dist/robots.txt", robots);
 await writeFile(
