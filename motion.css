@@ -1,0 +1,174 @@
+:is(a, button, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    scale: 1.035;
+  }
+}
+@keyframes title-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 18px;
+  }
+  to {
+    clip-path: inset(-5%);
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .portrait {
+    animation: portrait-in 950ms var(--ease) backwards;
+  }
+  h1 {
+    animation: title-in 850ms var(--ease) 100ms backwards;
+  }
+  header,
+  aside,
+  .intro p,
+  #journey details {
+    animation: lift-in 580ms var(--ease) var(--delay, 0ms) backwards;
+  }
+  aside,
+  .intro p {
+    --delay: 160ms;
+  }
+  #journey details {
+    animation-duration: 360ms;
+  }
+
+  a,
+  button,
+  summary {
+    transition:
+      opacity 220ms,
+      scale 220ms var(--ease),
+      background-color 260ms,
+      color 260ms,
+      border-color 260ms;
+  }
+  :is(a, button):active {
+    scale: 0.96;
+    transition-duration: 90ms;
+  }
+  summary:active {
+    scale: 0.99;
+  }
+  summary svg,
+  .cta i,
+  .pill svg,
+  footer a svg,
+  .creative-tools img,
+  .disciplines svg,
+  .pipeline svg,
+  aside a {
+    transition:
+      transform 380ms var(--ease),
+      opacity 220ms,
+      scale 200ms,
+      color 260ms,
+      background-color 260ms;
+  }
+  nav a {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px
+      no-repeat;
+    padding-block: 5px;
+    transition:
+      background-size 320ms var(--ease),
+      scale 180ms;
+  }
+  nav a:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+    opacity: 1;
+  }
+  .cta:is(:hover, :focus-visible) {
+    opacity: 1;
+  }
+  .cta:is(:hover, :focus-visible) i {
+    transform: rotate(45deg);
+    background: white;
+    color: black;
+  }
+  .pill:hover svg,
+  footer div a:hover svg {
+    transform: translate(3px, -3px);
+  }
+  footer a[href="#home"]:hover svg {
+    transform: translateY(-4px);
+  }
+  aside a:hover,
+  .creative-tools li:hover img,
+  .disciplines article:hover svg {
+    transform: translateY(-4px) scale(1.08);
+  }
+  .pipeline article:hover svg:last-of-type {
+    transform: translateX(5px);
+  }
+  details {
+    transition: border-color 280ms;
+  }
+  details:is(:hover, [open]) {
+    border-color: currentColor;
+  }
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 380ms var(--ease),
+        opacity 240ms,
+        content-visibility 380ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+  @media (max-width: 760px) {
+    header {
+      animation: none;
+    }
+    nav,
+    nav.open {
+      display: flex;
+      position: absolute;
+      inset: 100% 0 auto;
+      flex-direction: column;
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 -10px;
+      transition:
+        visibility 240ms,
+        opacity 240ms,
+        translate 300ms var(--ease);
+    }
+    nav.open {
+      visibility: visible;
+      opacity: 1;
+      translate: 0 0;
+    }
+    header button svg {
+      animation: lift-in 240ms var(--ease);
+    }
+  }
+}

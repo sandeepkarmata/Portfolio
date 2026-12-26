@@ -1,0 +1,12 @@
+node_modules
+dist
+
+/assets/*
+!/assets/capcut.svg
+.env*
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
